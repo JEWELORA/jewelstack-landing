@@ -233,9 +233,9 @@
       and gold stock — all in one place.
     </p>
 
-    <form class="notify-form" onsubmit="handleSubmit(event)">
-      <input type="email" placeholder="Enter your email" required />
-      <button type="submit">Notify Me</button>
+    <form class="notify-form" id="notify-form">
+      <input type="email" name="email" placeholder="Enter your email" required />
+      <button type="submit" id="notify-btn">Notify Me</button>
     </form>
     <p class="success-msg" id="success">You're on the list! We'll reach out soon.</p>
 
@@ -252,11 +252,33 @@
   </div>
 
   <script>
-    function handleSubmit(e) {
+    const form = document.getElementById('notify-form');
+    const btn = document.getElementById('notify-btn');
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      e.target.style.display = 'none';
-      document.getElementById('success').style.display = 'block';
-    }
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('https://formspree.io/f/xjgppnpb', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form)
+        });
+
+        if (res.ok) {
+          form.style.display = 'none';
+          document.getElementById('success').style.display = 'block';
+        } else {
+          btn.textContent = 'Try again';
+          btn.disabled = false;
+        }
+      } catch {
+        btn.textContent = 'Try again';
+        btn.disabled = false;
+      }
+    });
   </script>
 
 </body>
