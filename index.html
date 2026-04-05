@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JewelStack — Coming Soon</title>
+  <meta name="description" content="JewelStack — The modern ERP built for jewelry wholesalers. Coming soon." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C96D;
+      --dark: #0A0A0F;
+      --dark-card: #111118;
+      --border: rgba(201,168,76,0.2);
+      --text: #F5F0E8;
+      --muted: rgba(245,240,232,0.5);
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Background glow */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .container {
+      text-align: center;
+      padding: 2rem;
+      max-width: 640px;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid var(--border);
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 100px;
+      margin-bottom: 2rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 1.5rem;
+    }
+
+    .logo-icon {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--dark);
+      box-shadow: 0 0 40px rgba(201,168,76,0.3);
+      flex-shrink: 0;
+    }
+
+    .logo-name {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, var(--text), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    p.subtitle {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .notify-form {
+      display: flex;
+      gap: 10px;
+      max-width: 420px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .notify-form input {
+      flex: 1;
+      background: var(--dark-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .notify-form input::placeholder { color: var(--muted); }
+    .notify-form input:focus { border-color: var(--gold); }
+
+    .notify-form button {
+      background: linear-gradient(135deg, var(--gold), var(--gold-light));
+      color: var(--dark);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .notify-form button:hover { opacity: 0.9; transform: translateY(-1px); }
+    .notify-form button:active { transform: translateY(0); }
+
+    .features {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 3rem;
+    }
+
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .feature-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .divider {
+      width: 40px;
+      height: 1px;
+      background: var(--border);
+      margin: 0 auto 2rem;
+    }
+
+    footer {
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+    }
+
+    .success-msg {
+      display: none;
+      color: var(--gold-light);
+      font-size: 14px;
+      margin-top: -1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    @media (max-width: 480px) {
+      .notify-form { flex-direction: column; }
+      .features { gap: 1rem; flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="badge">Coming Soon</div>
+
+    <div class="logo">
+      <div class="logo-icon">J</div>
+      <span class="logo-name">JewelStack</span>
+    </div>
+
+    <h1>The ERP built for<br /><span>jewelry wholesalers</span></h1>
+
+    <p class="subtitle">
+      Inventory, payments, manufacturer ledgers, cash book,<br />
+      and gold stock — all in one place.
+    </p>
+
+    <form class="notify-form" onsubmit="handleSubmit(event)">
+      <input type="email" placeholder="Enter your email" required />
+      <button type="submit">Notify Me</button>
+    </form>
+    <p class="success-msg" id="success">You're on the list! We'll reach out soon.</p>
+
+    <div class="features">
+      <div class="feature"><div class="feature-dot"></div>Inventory & Tags</div>
+      <div class="feature"><div class="feature-dot"></div>Cash Book & Ledger</div>
+      <div class="feature"><div class="feature-dot"></div>Bullion Tracking</div>
+      <div class="feature"><div class="feature-dot"></div>Multi-tenant</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <footer>&copy; 2025 JewelStack. All rights reserved.</footer>
+  </div>
+
+  <script>
+    function handleSubmit(e) {
+      e.preventDefault();
+      e.target.style.display = 'none';
+      document.getElementById('success').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
